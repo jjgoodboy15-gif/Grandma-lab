@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grandma Labs Offline</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  background: #111827;
+  padding: 15px;
+  text-align: center;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 4px;
+  font-weight: bold;
+}
+
+.primary { background: #ff6600; color: white; }
+.secondary { background: #1f2937; color: white; }
+
+.container { padding: 20px; text-align: center; }
+
+.device {
+  width: 280px;
+  height: 500px;
+  margin: 20px auto;
+  border-radius: 40px;
+  border: 10px solid black;
+  background: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.android { border-radius: 20px; }
+
+.screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  color: black;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.logs {
+  background: black;
+  color: lime;
+  height: 150px;
+  overflow-y: auto;
+  padding: 10px;
+  font-family: monospace;
+  text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Grandma Labs – Offline Mode 🚀</h2>
+  <button class="secondary" onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<div class="container">
+
+<h3>Device Type</h3>
+<button onclick="setDevice('iphone')">iPhone</button>
+<button onclick="setDevice('android')">Android</button>
+
+<div id="device" class="device">
+  <div id="screen" class="screen">
+    <h2>Welcome</h2>
+    <p>Select an action to begin testing.</p>
+  </div>
+</div>
+
+<h3>App Controls</h3>
+<button onclick="openFakeApp()">Open Test App</button>
+<button onclick="installApp()">Install App</button>
+<button class="primary" onclick="runTest()">Run Automated Test</button>
+
+<h3>Test History</h3>
+<div id="history"></div>
+
+<h3>System Logs</h3>
+<div id="logs" class="logs"></div>
+
+</div>
+
+<script>
+let testCount = 0;
+
+function setDevice(type) {
+  const device = document.getElementById("device");
+  device.classList.remove("android");
+  if (type === "android") device.classList.add("android");
+  log("Switched to " + type + " device.");
+}
+
+function openFakeApp() {
+  document.getElementById("screen").innerHTML =
+    "<h2>Test App Running 🚀</h2><p>This is a simulated mobile app interface.</p><button onclick='appButton()'>Tap Me</button>";
+  log("Opened test app.");
+}
+
+function appButton() {
+  log("App button tapped successfully.");
+  alert("App button works!");
+}
+
+function installApp() {
+  log("Installing app...");
+  setTimeout(() => log("App installed successfully ✅"), 1000);
+}
+
+function runTest() {
+  testCount++;
+  log("Starting automated test #" + testCount);
+  setTimeout(() => log("Checking UI... OK"), 500);
+  setTimeout(() => log("Checking responsiveness... OK"), 1000);
+  setTimeout(() => {
+    log("All tests passed ✅");
+    document.getElementById("history").innerHTML +=
+      "<p>Test #" + testCount + " passed successfully.</p>";
+  }, 1500);
+}
+
+function log(msg) {
+  const logs = document.getElementById("logs");
+  logs.innerHTML += "> " + msg + "<br>";
+  logs.scrollTop = logs.scrollHeight;
+}
+
+function toggleTheme() {
+  if (document.body.style.background === "white") {
+    document.body.style.background = "#0f172a";
+    document.body.style.color = "white";
+  } else {
+    document.body.style.background = "white";
+    document.body.style.color = "black";
+  }
+}
+</script>
+
+</body>
+</html>
